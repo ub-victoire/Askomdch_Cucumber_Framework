@@ -1,3 +1,4 @@
+@cart
 Feature: Add product to cart
 
   As a customer
@@ -14,6 +15,7 @@ Feature: Add product to cart
       When the customer adds the product to the cart
       Then the product should appear in the shopping cart
 
+    @negative
     Scenario: Attempt to add an unavailable product
       Given the product is out of stock
       When the customer adds the product to the cart
