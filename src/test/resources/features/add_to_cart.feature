@@ -16,5 +16,5 @@ Feature: Add product to cart
 
     Scenario: Attempt to add an unavailable product
       Given the product is out of stock
-      When the customer tries to add the product
+      When the customer adds the product to the cart
       Then the product should not be added to the cart

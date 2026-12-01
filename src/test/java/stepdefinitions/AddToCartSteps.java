@@ -49,18 +49,6 @@ public class AddToCartSteps {
         }
     }
 
-    @When("the customer tries to add the product")
-    public void customerTriesToAddProduct() {
-
-        assertTrue(onStorePage,
-                "Customer must be on the store page");
-
-        if (productAvailable) {
-            productAdded = true;
-            cartQuantity++;
-        }
-    }
-
     @Then("the product should appear in the shopping cart")
     public void productShouldAppearInCart() {
 
