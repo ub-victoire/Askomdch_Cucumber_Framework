@@ -20,3 +20,5 @@ Feature: Add product to cart
       Given the product is out of stock
       When the customer adds the product to the cart
       Then the product should not be added to the cart
+    Scenario: Temporary undefined step
+      Given the customer views the wishlist
