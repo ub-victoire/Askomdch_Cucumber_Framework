@@ -6,3 +6,10 @@ Feature: AskOmDch home page
     Scenario: The home page opens in a browser
         Given the customer opens the AskOmDch home page
         Then the page title should contain "AskOmDch"
+
+    @smoke
+    Scenario: The customer opens the store from the home page
+
+        Given the customer opens the AskOmDch home page
+        When the customer click "Shop Now"
+        Then the store page should open

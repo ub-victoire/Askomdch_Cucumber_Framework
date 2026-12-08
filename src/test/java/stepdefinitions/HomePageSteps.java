@@ -2,8 +2,11 @@ package stepdefinitions;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.openqa.selenium.By;
+
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 public class HomePageSteps {
 
@@ -16,5 +19,10 @@ public class HomePageSteps {
     public void pageTitleShouldContain(String expectedText){
         String title = DriverManager.getDriver().getTitle();
         assertTrue(title.contains(expectedText), "Title was: " + title);
+    }
+
+    @When("the customer clicks {string}")
+    public void customerClicks(String linkText){
+        DriverManager.getDriver().findElement(By.xpath(""))
     }
 }
