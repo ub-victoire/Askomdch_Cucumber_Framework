@@ -36,7 +36,7 @@ public class HomePageSteps {
 
     @Then("the page should show {int} links with the text {string}")
     public void pageShouldShowLinks(int expectedCount, String linkText){
-        String xpath = "//a[normalize-space()='"+ linkText +"']";
+        String xpath = "//a[normalize-space()='"+linkText+"']";
         int actualCount = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
         assertEquals(expectedCount, actualCount, "Links found with text: " + linkText);
     }
