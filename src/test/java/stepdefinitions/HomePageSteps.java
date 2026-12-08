@@ -22,7 +22,14 @@ public class HomePageSteps {
     }
 
     @When("the customer clicks {string}")
-    public void customerClicks(String linkText){
-        DriverManager.getDriver().findElement(By.xpath(""))
+    public void customerClicks(String xpath){
+        DriverManager.getDriver().findElement(By.xpath(xpath)).click();
+    }
+
+    @Then("the store page should open")
+    public void storePageShouldOpen(){
+        String url = DriverManager.getDriver().getCurrentUrl();
+
+        assertTrue(url.contains("/store"), "URL was: "+ url);
     }
 }
