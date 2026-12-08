@@ -38,6 +38,6 @@ public class HomePageSteps {
     public void pageShouldShowLinks(int expectedCount, String linkText){
         String xpath = "//a[normalize-space()='"+linkText+"']";
         int actualCount = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
-        assertEquals(expectedCount, actualCount, "Links found with text: " + actualCount);
+        assertEquals(expectedCount, actualCount, "Links found with text: " + linkText);
     }
 }
