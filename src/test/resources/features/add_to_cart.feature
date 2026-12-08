@@ -10,21 +10,33 @@ Feature: Add product to cart
 
   Rule: Only available products can be added to the cart
 
+    @smoke
     Scenario: Add an available product
       Given the product is available in stock
       When the customer adds the product to the cart
       Then the product should appear in the shopping cart
 
-    @negative
+    @negative @regression
     Scenario: Attempt to add an unavailable product
       Given the product is out of stock
       When the customer adds the product to the cart
       Then the product should not be added to the cart
 
+  @wip
   Scenario: Add several units of an available product
     Given the product is available in stock
-    When the customer adds 3 units of the product to the cart
-    Then the cart should contain 3 units of the product
+    When the customer adds <quantity> units of the product to the cart
+    Then the cart should contain <quantity> units of the product
+
+    @smoke
+    Examples:
+      |quantity |
+      |1        |
+    @regression
+    Examples:
+      |quantity |
+      |1        |
+      |2        |
 
   Scenario: Add a product from the catalogue
   Given the store has the following products:
