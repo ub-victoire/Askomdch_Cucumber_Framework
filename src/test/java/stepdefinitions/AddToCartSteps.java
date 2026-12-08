@@ -1,7 +1,6 @@
 
 package stepdefinitions;
 
-import io.cucumber.datatable.DataTable;
 import io.cucumber.java.DataTableType;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
@@ -56,18 +55,7 @@ public Product productEntry(Map<String, String> row) {
         productAvailable = false;
     }
 
-    // exp
-    @Given ("the store has the following products:")
-    public void storeHasFollowingProducts(DataTable dataTable){
-        for (Map<String, String> row : dataTable.asMaps()){
-            String name = row.get("name");
-            int stock = Integer.parseInt(row.get("stock"));
-
-            productStock.put(name, stock);
-        }
-    }
-
-    @Given("the store has the following product: ")
+    @Given("the store has the following products:")
     public void storeHasFollowingProduct(List<Product> products){
         for(Product p : products){
             productStock.put(p.getName(), p.getStock());
