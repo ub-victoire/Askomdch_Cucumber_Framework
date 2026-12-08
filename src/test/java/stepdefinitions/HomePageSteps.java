@@ -1,5 +1,6 @@
 package stepdefinitions;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.openqa.selenium.By;
@@ -31,5 +32,12 @@ public class HomePageSteps {
         String url = DriverManager.getDriver().getCurrentUrl();
 
         assertTrue(url.contains("/store"), "URL was: "+ url);
+    }
+
+    @Then("the page should show {int} links with the text {string}")
+    public void pageShouldShowLinks(int expectedCount, String linkText){
+        String xpath = "//a[normalize-space()='"+ linkText +"']";
+        int actualCount = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
+        assertEquals(expectedCount, actualCount, "Links found with text: " + linkText);
     }
 }
