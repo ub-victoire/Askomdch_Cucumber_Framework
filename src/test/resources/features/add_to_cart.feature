@@ -35,8 +35,8 @@ Feature: Add product to cart
     @regression
     Examples:
       |quantity |
-      |1        |
       |2        |
+      |5        |
 
   Scenario: Add a product from the catalogue
   Given the store has the following products:
