@@ -11,5 +11,5 @@ Feature: AskOmDch home page
     Scenario: The customer opens the store from the home page
 
         Given the customer opens the AskOmDch home page
-        When the customer click "Shop Now"
+        When the customer clicks "Shop Now"
         Then the store page should open
