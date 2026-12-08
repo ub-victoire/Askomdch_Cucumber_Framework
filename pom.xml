@@ -20,6 +20,14 @@
 
     <dependencies>
 
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.54.0</version>
+            <scope>test</scope>
+        </dependency>
+
+
         <!-- Cucumber Java: connects Gherkin steps to Java methods -->
         <dependency>
             <groupId>io.cucumber</groupId>
@@ -51,6 +59,8 @@
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
+
+        
 
     </dependencies>
 
