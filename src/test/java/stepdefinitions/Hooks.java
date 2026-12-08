@@ -1,5 +1,7 @@
 package stepdefinitions;
 
+import org.openqa.selenium.chrome.ChromeDriver;
+
 import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.Before;
@@ -36,6 +38,19 @@ public class Hooks {
     @BeforeStep
     public void beforeStep() {
         System.out.println(">> step starts");
+    }
+
+    @Before("@ui")
+    public void openBrowser(){
+        DriverManager.setDriver((new ChromeDriver()));
+    }
+
+    @After("@ui")
+    public void closeBrowser(){
+        if(DriverManager.getDriver() != null){
+            DriverManager.getDriver().quit();
+            DriverManager.setDriver(null);
+        }
     }
 
     @After
