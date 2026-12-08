@@ -55,7 +55,7 @@ public class Hooks {
 
     @After
     public void afterEachScenario(){
-        System.out.println("--- Scenario ends");
+        System.out.println("--- Scenario ends ---");
     }
 
     @After(order = 1)

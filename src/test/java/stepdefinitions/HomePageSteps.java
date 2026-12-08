@@ -22,8 +22,8 @@ public class HomePageSteps {
     }
 
     @When("the customer clicks {string}")
-    public void customerClicks(String xpath){
-        DriverManager.getDriver().findElement(By.xpath("//*[@id=\"post-61\"]/div/div[1]/div/div/div/div/div[1]/a")).click();
+    public void customerClicks(String linkText){
+        DriverManager.getDriver().findElement(By.xpath("//a[normalize-space()=' " + linkText +"']")).click();
     }
 
     @Then("the store page should open")

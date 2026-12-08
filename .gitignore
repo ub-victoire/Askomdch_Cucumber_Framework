@@ -4,6 +4,14 @@ target/
 # Java
 *.class
 
+# IDE
+.idea/
+.vscode/
+
+# Local classpath and logs
+cp.txt
+*.log
+
 # Editor backup files
 *~
 *.swp
