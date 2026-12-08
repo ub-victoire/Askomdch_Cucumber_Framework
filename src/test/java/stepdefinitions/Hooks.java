@@ -4,6 +4,8 @@ import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
+import io.cucumber.java.BeforeStep;
+import io.cucumber.java.Scenario;
 
 public class Hooks {
     @BeforeAll
@@ -11,14 +13,39 @@ public class Hooks {
         System.out.println("=== Test run started ===");
     }
 
+    @Before(order = 1)
+    public void beforeOrderOne() {
+        System.out.println("Before hook order 1");
+    }
+
+    @Before(order = 2)
+    public void beforeOrderTwo() {
+        System.out.println("Before hook order 2");
+    }
+
     @Before
     public void BeforeEachScenario(){
         System.out.println("--- Scenario starts ---");
     }
 
+    @Before("@negative")
+    public void beforeNegativeScenario(Scenario scenario) {
+        System.out.println("Negative scenario: " + scenario.getName());
+    }
+
+    @BeforeStep
+    public void beforeStep() {
+        System.out.println(">> step starts");
+    }
+
     @After
     public void afterEachScenario(){
         System.out.println("--- Scenario ends");
+    }
+
+    @After(order = 1)
+    public void afterResult(Scenario scenario) {
+        System.out.println("Result: " + (scenario.isFailed() ? "failed" : "passed"));
     }
 
     @AfterAll

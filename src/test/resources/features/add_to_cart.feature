@@ -30,6 +30,6 @@ Feature: Add product to cart
   Given the store has the following products:
     | name   | price | stock |
     | Laptop | 999   | 5     |
-    | Mouse  | abc   | 0     |
+    | Mouse  | 25    | 0     |
   When the customer adds "Laptop" to the cart
   Then the cart should contain 1 item named "Laptop"
