@@ -15,6 +15,6 @@ public class HomePageSteps {
     @Then("the page title should contain {string}")
     public void pageTitleShouldContain(String expectedText){
         String title = DriverManager.getDriver().getTitle();
-        assertTrue(title.contains("Amazon"), "Title was: " + title);
+        assertTrue(title.contains(expectedText), "Title was: " + title);
     }
 }
