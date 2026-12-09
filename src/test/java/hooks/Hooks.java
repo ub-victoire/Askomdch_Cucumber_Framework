@@ -1,7 +1,8 @@
-package stepdefinitions;
+package hooks;
 
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import drivers.DriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
 import io.cucumber.java.Before;

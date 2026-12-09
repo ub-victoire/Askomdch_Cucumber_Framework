@@ -9,6 +9,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import drivers.DriverManager;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -69,5 +70,4 @@ public class HomePageSteps {
         int count = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
         assertTrue(count > 0, "Product not found in cart: " + productName);
     }
-
 }
