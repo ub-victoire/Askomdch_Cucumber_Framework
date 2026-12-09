@@ -15,6 +15,10 @@ import io.cucumber.java.en.When;
 
 public class HomePageSteps {
 
+    private By linkWithText(String text){
+        return By.xpath("//a[normalize-space()='" + text +"']");
+    }
+
     @Given ("the customer opens the AskOmDch home page")
     public void customerOpensHomePage(){
         DriverManager.getDriver().get("https://askomdch.com/");
