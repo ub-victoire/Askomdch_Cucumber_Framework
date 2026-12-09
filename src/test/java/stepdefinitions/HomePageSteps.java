@@ -32,7 +32,7 @@ public class HomePageSteps {
 
     @When("the customer clicks {string}")
     public void customerClicks(String linkText){
-        DriverManager.getDriver().findElement(By.xpath("//a[normalize-space()='"+ linkText +"']")).click();
+        DriverManager.getDriver().findElement(linkWithText(linkText)).click();
     }
 
     @Then("the store page should open")
@@ -44,8 +44,7 @@ public class HomePageSteps {
 
     @Then("the page should show {int} links with the text {string}")
     public void pageShouldShowLinks(int expectedCount, String linkText){
-        String xpath = "//a[normalize-space()='"+linkText+"']";
-        int actualCount = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
+        int actualCount = DriverManager.getDriver().findElements(linkWithText(linkText)).size();
         assertEquals(expectedCount, actualCount, "Links found with text: " + linkText);
     }
 
