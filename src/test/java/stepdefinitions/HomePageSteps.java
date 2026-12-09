@@ -43,21 +43,21 @@ public class HomePageSteps {
 
 
     @When("the customer adds {string} from the home page")
-    public void customerAddsFromHomePage(String productName){
-        String xpath="//li[contains(., '"+productName+"')]"; // a[normalize-space()='Add to cart']
+    public void customerAddsFromHomePage(String productName) {
+        String xpath = "//li[contains(., '" + productName + "')]//a[normalize-space()='Add to cart']";
         DriverManager.getDriver().findElement(By.xpath(xpath)).click();
     }
 
     @When("the customer opens the cart")
-    public void customerOpensCart(){
+    public void customerOpensCart() {
         DriverManager.getDriver().get("https://askomdch.com/cart/");
     }
 
     @Then("the cart page should show {string}")
-    public void cartPageShouldShow(String productName){
-        String xpath = "//[normalize-space()='"+productName+"']";
+    public void cartPageShouldShow(String productName) {
+        String xpath = "//a[normalize-space()='" + productName + "']";
         int count = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
-        assertTrue(count > 0, "Product not found in cart: " + productName );
-
+        assertTrue(count > 0, "Product not found in cart: " + productName);
     }
+
 }

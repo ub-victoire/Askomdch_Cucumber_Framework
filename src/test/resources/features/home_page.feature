@@ -25,4 +25,3 @@ Feature: AskOmDch home page
         When the customer adds "Blue Shoes" from the home page
         And the customer opens the cart
         Then the cart page should show "Blue Shoes"
-
