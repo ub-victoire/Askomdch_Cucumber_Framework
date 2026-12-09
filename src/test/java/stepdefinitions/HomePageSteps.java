@@ -62,7 +62,7 @@ public class HomePageSteps {
 
     @Then("the cart page should show {string}")
     public void cartPageShouldShow(String productName) {
-        String xpath = "//a[normalize-space()='" + productName + "']";
+        String xpath = "//table[contains(@class, 'cart')]//td[contains(@class, 'product-name')]//a[normalize-space()='" + productName + "']";
         int count = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
         assertTrue(count > 0, "Product not found in cart: " + productName);
     }
