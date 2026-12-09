@@ -3,7 +3,11 @@ package stepdefinitions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -46,6 +50,9 @@ public class HomePageSteps {
     public void customerAddsFromHomePage(String productName) {
         String xpath = "//li[contains(., '" + productName + "')]//a[normalize-space()='Add to cart']";
         DriverManager.getDriver().findElement(By.xpath(xpath)).click();
+
+        WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("a.added_to_cart")));
     }
 
     @When("the customer opens the cart")
