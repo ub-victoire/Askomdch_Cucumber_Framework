@@ -42,12 +42,15 @@ public class Hooks {
 
     @Before("@ui")
     public void openBrowser(){
-        DriverManager.setDriver((new ChromeDriver()));
+        DriverManager.setDriver(DriverFactory.createDriver());
     }
 
     @After("@ui")
     public void closeBrowser(){
-        DriverManager.setDriver((new ChromeDriver()));
+        if(DriverManager.getDriver() != null){
+            DriverManager.getDriver().quit();
+            DriverManager.setDriver(null);
+        }
     }
 
     @After
