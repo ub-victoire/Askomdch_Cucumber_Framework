@@ -6,11 +6,13 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
+import utils.ConfigReader;
+
 public class DriverFactory {
 
     public static WebDriver createDriver() {
-        String browser = System.getProperty("browser", "chrome").toLowerCase();
-        boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+        String browser = ConfigReader.get("browser");
+        boolean headless = Boolean.parseBoolean(ConfigReader.get("headless"));
 
         switch (browser) {
             case "chrome":

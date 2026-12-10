@@ -3,6 +3,7 @@ package pages;
 
 import java.time.Duration;
 
+import utils.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -19,7 +20,7 @@ public class HomePage {
     }
 
     public void open() {
-        driver.get("https://askomdch.com/");
+        driver.get(ConfigReader.get("baseUrl"));
     }
 
     public String getTitle() {

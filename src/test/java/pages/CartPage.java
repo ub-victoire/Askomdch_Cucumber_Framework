@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 import drivers.DriverManager;
+import utils.ConfigReader;
 
 public class CartPage {
 
@@ -15,7 +16,7 @@ public class CartPage {
     }
 
     public void open() {
-        driver.get("https://askomdch.com/cart/");
+        driver.get(ConfigReader.get("baseUrl")+ "cart/");
     }
 
     public boolean containsProduct(String name) {
