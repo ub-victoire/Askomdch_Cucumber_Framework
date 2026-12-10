@@ -15,7 +15,7 @@ public class DriverFactory {
         boolean headless = Boolean.parseBoolean(ConfigReader.get("headless"));
 
         switch (browser) {
-            case "chrome":
+            case "CHROME":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 if (headless) {
                     chromeOptions.addArguments("--headless=new");
@@ -23,7 +23,7 @@ public class DriverFactory {
                 chromeOptions.addArguments("--window-size=1920,1080");
                 return new ChromeDriver(chromeOptions);
 
-            case "firefox":
+            case "FIREFOX":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 if (headless) {
                     firefoxOptions.addArguments("-headless");
