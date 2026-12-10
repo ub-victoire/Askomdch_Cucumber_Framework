@@ -2,6 +2,7 @@ package hooks;
 
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import drivers.DriverFactory;
 import drivers.DriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
@@ -48,10 +49,7 @@ public class Hooks {
 
     @After("@ui")
     public void closeBrowser(){
-        if(DriverManager.getDriver() != null){
-            DriverManager.getDriver().quit();
-            DriverManager.setDriver(null);
-        }
+        DriverManager.setDriver((new ChromeDriver()));
     }
 
     @After
