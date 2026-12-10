@@ -1,6 +1,7 @@
 
 package stepdefinitions;
 
+import domain.Availability;
 import domain.Product;
 
 import io.cucumber.java.DataTableType;
@@ -48,16 +49,9 @@ public class AddToCartSteps {
         cartQuantity = 0;
     }
 
-    @Given("the product is available in stock")
-    public void productIsAvailableInStock() {
-
-        productAvailable = true;
-    }
-
-    @Given("the product is out of stock")
-    public void productIsOutOfStock() {
-
-        productAvailable = false;
+    @Given("the product is {availability}")
+    public void productIs(Availability availability){
+        productAvailable = availability == Availability.IN_STROCK;
     }
 
     @Given("the store has the following products:")
