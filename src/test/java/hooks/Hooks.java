@@ -1,7 +1,5 @@
 package hooks;
 
-import org.openqa.selenium.chrome.ChromeDriver;
-
 import drivers.DriverFactory;
 import drivers.DriverManager;
 import io.cucumber.java.After;
