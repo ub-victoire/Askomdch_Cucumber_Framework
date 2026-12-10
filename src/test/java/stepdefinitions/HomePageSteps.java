@@ -1,73 +1,63 @@
+
 package stepdefinitions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.time.Duration;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import drivers.DriverManager;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import pages.HomePage;
+import pages.CartPage;
+
 public class HomePageSteps {
 
-    private By linkWithText(String text){
-        return By.xpath("//a[normalize-space()='" + text +"']");
-    }
+    private HomePage homePage = new HomePage();
+    private CartPage cartPage = new CartPage();
 
-    @Given ("the customer opens the AskOmDch home page")
-    public void customerOpensHomePage(){
-        DriverManager.getDriver().get("https://askomdch.com/");
+    @Given("the customer opens the AskOmDch home page")
+    public void customerOpensHomePage() {
+        homePage.open();
     }
 
     @Then("the page title should contain {string}")
-    public void pageTitleShouldContain(String expectedText){
-        String title = DriverManager.getDriver().getTitle();
+    public void pageTitleShouldContain(String expectedText) {
+        String title = homePage.getTitle();
         assertTrue(title.contains(expectedText), "Title was: " + title);
     }
 
     @When("the customer clicks {string}")
-    public void customerClicks(String linkText){
-        DriverManager.getDriver().findElement(linkWithText(linkText)).click();
+    public void customerClicks(String linkText) {
+        homePage.clickLink(linkText);
     }
 
     @Then("the store page should open")
-    public void storePageShouldOpen(){
-        String url = DriverManager.getDriver().getCurrentUrl();
-
-        assertTrue(url.contains("/store"), "URL was: "+ url);
+    public void storePageShouldOpen() {
+        String url = homePage.getCurrentUrl();
+        assertTrue(url.contains("/store"), "URL was: " + url);
     }
 
     @Then("the page should show {int} links with the text {string}")
-    public void pageShouldShowLinks(int expectedCount, String linkText){
-        int actualCount = DriverManager.getDriver().findElements(linkWithText(linkText)).size();
-        assertEquals(expectedCount, actualCount, "Links found with text: " + linkText);
+    public void pageShouldShowLinks(int expectedCount, String linkText) {
+        int actualCount = homePage.countLinks(linkText);
+        assertEquals(expectedCount, actualCount,
+                "Links found with text: " + linkText);
     }
-
 
     @When("the customer adds {string} from the home page")
     public void customerAddsFromHomePage(String productName) {
-        String xpath = "//li[contains(., '" + productName + "')]//a[normalize-space()='Add to cart']";
-        DriverManager.getDriver().findElement(By.xpath(xpath)).click();
-
-        WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("a.added_to_cart")));
+        homePage.addToCart(productName);
     }
 
     @When("the customer opens the cart")
     public void customerOpensCart() {
-        DriverManager.getDriver().get("https://askomdch.com/cart/");
+        cartPage.open();
     }
 
     @Then("the cart page should show {string}")
     public void cartPageShouldShow(String productName) {
-        String xpath = "//table[contains(@class, 'cart')]//td[contains(@class, 'product-name')]//a[normalize-space()='" + productName + "']";
-        int count = DriverManager.getDriver().findElements(By.xpath(xpath)).size();
-        assertTrue(count > 0, "Product not found in cart: " + productName);
+        assertTrue(cartPage.containsProduct(productName),
+                "Product not found in cart: " + productName);
     }
 }

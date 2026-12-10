@@ -6,7 +6,6 @@ target/
 
 # IDE
 .idea/
-.vscode/
 
 # Local classpath and logs
 cp.txt
@@ -15,3 +14,5 @@ cp.txt
 # Editor backup files
 *~
 *.swp
+config.bat
+node_modules
