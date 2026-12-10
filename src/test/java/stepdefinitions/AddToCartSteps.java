@@ -1,19 +1,21 @@
 
 package stepdefinitions;
 
+import domain.Product;
+
 import io.cucumber.java.DataTableType;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class AddToCartSteps {
 
@@ -21,18 +23,21 @@ public class AddToCartSteps {
     private boolean productAvailable;
     private boolean productAdded;
     private int cartQuantity;
-    private Map<String, Integer> productStock = new HashMap<>();
+
+    // Store Product objects instead of using a Map
+    private final List<Product> catalogue = new ArrayList<>();
+
     private String cartProductName;
 
-// exp
-@DataTableType
-public Product productEntry(Map<String, String> row) {
-    return new Product(
-            row.get("name"),
-            Integer.parseInt(row.get("price")),
-            Integer.parseInt(row.get("stock"))
-    );
-}
+    // Convert Cucumber DataTable rows into Product objects
+    @DataTableType
+    public Product productEntry(Map<String, String> row) {
+        return new Product(
+                row.get("name"),
+                Integer.parseInt(row.get("price")),
+                Integer.parseInt(row.get("stock"))
+        );
+    }
 
     @Given("the customer is on the AskOmDch store page")
     public void customerIsOnStorePage() {
@@ -56,10 +61,18 @@ public Product productEntry(Map<String, String> row) {
     }
 
     @Given("the store has the following products:")
-    public void storeHasFollowingProduct(List<Product> products){
-        for(Product p : products){
-            productStock.put(p.getName(), p.getStock());
-        }
+    public void storeHasFollowingProduct(List<Product> products) {
+
+        catalogue.addAll(products);
+    }
+
+    // Find a product in the catalogue by its name
+    private Product findProduct(String name) {
+
+        return catalogue.stream()
+                .filter(p -> p.getName().equals(name))
+                .findFirst()
+                .orElse(null);
     }
 
     @When("the customer adds the product to the cart")
@@ -76,6 +89,7 @@ public Product productEntry(Map<String, String> row) {
 
     @When("the customer adds {int} units of the product to the cart")
     public void customerAddsSeveralUnitsToCart(int quantity) {
+
         assertTrue(onStorePage, "Customer must be on the store page");
         assertTrue(productAvailable, "Product must be available");
 
@@ -85,12 +99,15 @@ public Product productEntry(Map<String, String> row) {
 
     @When("the customer adds {string} to the cart")
     public void theCustomerAddsToTheCart(String productName) {
+
         assertTrue(onStorePage, "Customer must be on the store page");
-        assertTrue(productStock.containsKey(productName),
+
+        Product product = findProduct(productName);
+
+        assertNotNull(product,
                 "Product not in catalogue: " + productName);
 
-        int unitsInStock = productStock.get(productName);
-        assertTrue(unitsInStock > 0,
+        assertTrue(product.getStock() > 0,
                 "Product must be in stock: " + productName);
 
         cartProductName = productName;
@@ -119,14 +136,21 @@ public Product productEntry(Map<String, String> row) {
                 "Cart should remain empty");
     }
 
-    @Then ("the cart should contain {int} units of the product")
-    public void cartShouldContainExpectedQuantity(int expectedQuantity){
-        assertEquals(expectedQuantity, cartQuantity, "Cart quantity is incorrect");
+    @Then("the cart should contain {int} units of the product")
+    public void cartShouldContainExpectedQuantity(int expectedQuantity) {
+
+        assertEquals(expectedQuantity, cartQuantity,
+                "Cart quantity is incorrect");
     }
 
     @Then("the cart should contain {int} item named {string}")
-    public void cartShouldContainExpectedProduct(int expectedQuantity, String expectedProductName) {
-        assertEquals(expectedQuantity, cartQuantity, "Cart quantity is incorrect");
-        assertEquals(expectedProductName, cartProductName, "Cart contains the wrong product");
+    public void cartShouldContainExpectedProduct(
+            int expectedQuantity, String expectedProductName) {
+
+        assertEquals(expectedQuantity, cartQuantity,
+                "Cart quantity is incorrect");
+
+        assertEquals(expectedProductName, cartProductName,
+                "Cart contains the wrong product");
     }
 }

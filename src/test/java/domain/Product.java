@@ -1,5 +1,5 @@
 // exp
-package stepdefinitions;
+package domain;
 
 public class Product {
     private final String name;
