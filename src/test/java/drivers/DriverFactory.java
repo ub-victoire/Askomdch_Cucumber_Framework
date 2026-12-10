@@ -1,3 +1,4 @@
+
 package drivers;
 
 import org.openqa.selenium.WebDriver;
@@ -11,27 +12,35 @@ import utils.ConfigReader;
 public class DriverFactory {
 
     public static WebDriver createDriver() {
-        String browser = ConfigReader.get("browser");
-        boolean headless = Boolean.parseBoolean(ConfigReader.get("headless"));
+
+        Browser browser = Browser.from(ConfigReader.get("browser"));
+
+        boolean headless = Boolean.parseBoolean(
+                ConfigReader.get("headless"));
 
         switch (browser) {
-            case "CHROME":
+
+            case CHROME:
                 ChromeOptions chromeOptions = new ChromeOptions();
+
                 if (headless) {
                     chromeOptions.addArguments("--headless=new");
                 }
+
                 chromeOptions.addArguments("--window-size=1920,1080");
+
                 return new ChromeDriver(chromeOptions);
 
-            case "FIREFOX":
+            case FIREFOX:
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
+
                 if (headless) {
                     firefoxOptions.addArguments("-headless");
                 }
-                return new FirefoxDriver(firefoxOptions);
 
-            default:
-                throw new IllegalArgumentException("Unsupported browser: " + browser);
+                return new FirefoxDriver(firefoxOptions);
         }
+
+        throw new IllegalStateException("Unexpected browser: " + browser);
     }
 }
